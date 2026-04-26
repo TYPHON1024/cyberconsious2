@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cyber Conscious - STEM Project">
+    <title>Cyber Conscious | STEM Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --tw-color-cyber-cyan: #00f0ff;
+            --tw-color-cyber-pink: #ff00cc;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 10px var(--tw-color-cyber-cyan),
+                0 0 20px var(--tw-color-cyber-cyan),
+                0 0 40px var(--tw-color-cyber-pink);
+        }
+        
+        .neon-border {
+            box-shadow: 
+                0 0 15px var(--tw-color-cyber-cyan),
+                0 0 30px var(--tw-color-cyber-pink);
+        }
+        
+        .code-digit {
+            animation: codePulse 1.5s infinite alternate ease-in-out;
+        }
+        
+        @keyframes codePulse {
+            0% { text-shadow: 0 0 15px #00f0ff; }
+            100% { text-shadow: 0 0 30px #ff00cc, 0 0 50px #ff00cc; }
+        }
+        
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 240, 255, 0.08) 50%
+            );
+            background-size: 100% 6px;
+            pointer-events: none;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+            opacity: 0.15;
+        }
+        
+        @keyframes scan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+        
+        .content-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+        }
+
+        .otp-input {
+            width: 52px;
+            height: 62px;
+            font-size: 2rem;
+            font-family: monospace;
+            text-align: center;
+            border: 3px solid #334155;
+            border-radius: 12px;
+            background: #0f172a;
+            color: #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+        
+        .otp-input:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 25px #00f0ff;
+            outline: none;
+        }
+
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 0 35px #00f0ff;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .quiz-option:hover {
+            background: #1e2937;
+            transform: scale(1.02);
+        }
+        
+        .quiz-option.selected {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.15);
+            box-shadow: 0 0 20px #00f0ff;
+        }
+        
+        .page {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Video styling for threat modals */
+        video {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(255, 0, 204, 0.4);
+            background: #000;
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a2a] text-white overflow-x-hidden">
+    <!-- Animated Cybertech Background Canvas -->
+    <canvas id="cyber-canvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+    
+    <!-- Scanline overlay -->
+    <div class="scanline"></div>
+    
+    <!-- NAVBAR -->
+    <nav class="relative z-50 border-b border-white/10 bg-[#0a0a2a]/80 backdrop-blur-md">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#00f0ff] to-[#ff00cc] flex items-center justify-center text-black font-bold text-2xl shadow-[0_0_20px_#00f0ff]">
+                    ⚡
+                </div>
+                <h1 onclick="goToHome()" class="title-font text-3xl tracking-[-1px] neon-text cursor-pointer">CYBER AWARENESS</h1>
+            </div>
+            
+            <!-- Menu -->
+            <div class="hidden md:flex items-center gap-x-8 text-sm uppercase tracking-widest font-medium">
+                <a onclick="goToHome()" class="hover:text-[#00f0ff] flex items-center gap-x-1">
+                    <span class="text-[#00f0ff]">◉</span> HOME
+                </a>
+                <a onclick="goToThreats()" class="hover:text-[#ff00cc]">THREATS</a>
+                <a onclick="goToProtect()" class="hover:text-[#ff00cc]">PROTECT</a>
+                <a onclick="goToQuiz()" class="hover:text-[#ff00cc] flex items-center gap-x-1">
+                    <span class="text-[#00f0ff]">❔</span> QUIZ
+                </a>
+                <!-- NEW RESOURCES LINK -->
+                <a onclick="goToResources()" class="hover:text-[#00f0ff] flex items-center gap-x-1 bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] text-black px-5 py-2 rounded-3xl font-bold">
+                    📚 RESOURCES
+                </a>
+                <div class="h-3 w-px bg-white/30"></div>
+                <div class="flex items-center text-[#00f0ff] text-xs font-mono">
+                    STEM PROJECT • 2026
+                </div>
+            </div>
+            
+            <!-- Live Status -->
+            <div class="flex items-center gap-x-2 bg-white/10 text-xs font-mono px-4 py-2 rounded-3xl border border-white/20">
+                <div class="w-2 h-2 bg-[#00f0ff] rounded-full animate-pulse"></div>
+                LIVE CYBER DEFENSE NETWORK
+            </div>
+            
+            <!-- Access Code Status -->
+            <div onclick="goToHome()" class="hidden md:flex items-center bg-[#111827] text-xs font-mono px-5 py-2 rounded-3xl border border-[#00f0ff]/30 cursor-pointer">
+                <span class="text-[#00f0ff]">🔑</span>
+                <span id="nav-code-display" class="ml-2 font-bold text-[#00f0ff]">••••••</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- ====================== HOME PAGE ====================== -->
+    <div id="home-page" class="page">
+        <main class="relative z-10 min-h-screen flex items-center pt-16">
+            <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div>
+                        <div class="inline-flex items-center gap-x-2 bg-white/10 text-[#00f0ff] text-sm font-medium tracking-[2px] px-6 py-3 rounded-3xl mb-6 border border-[#00f0ff]/30">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f0ff] opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00f0ff]"></span>
+                            </span>
+                            OFFICIAL STEM CYBER PROJECT
+                        </div>
+                        
+                        <h1 class="title-font text-7xl md:text-8xl font-semibold leading-none tracking-[-3px] neon-text">
+                            CYBER<br>CONSCIOUS
+                        </h1>
+                        
+                        <p class="mt-3 text-[#ff00cc] text-2xl font-light tracking-widest">PROTECT • DETECT • SECURE</p>
+                    </div>
+                    
+                    <!-- 5-Line Introduction -->
+                    <div class="content-card p-8 rounded-3xl border border-white/10 max-w-lg neon-border">
+                        <p class="text-xl leading-relaxed text-white/90">
+                            In today's connected world, cyber awareness is your first line of defense.<br><br>
+                            It empowers you to recognize phishing, malware, and digital threats before they strike.<br><br>
+                            From identity theft to ransomware attacks, knowledge keeps your data safe.<br><br>
+                            This STEM project educates students on real-world cybersecurity practices.<br><br>
+                            Join the mission to build a safer digital future for everyone!
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="generateNewCode()" 
+                                class="px-10 py-5 bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] hover:from-[#ff00cc] hover:to-[#00f0ff] text-black font-semibold text-xl rounded-3xl flex items-center gap-x-3 shadow-[0_0_30px_#00f0ff]">
+                            <span>GET NEW ACCESS CODE</span>
+                            <span class="text-3xl">⟳</span>
+                        </button>
+                        
+                        <button onclick="goToAuth()" 
+                                class="px-8 py-5 border-2 border-white/30 hover:border-[#00f0ff] text-white font-medium rounded-3xl flex items-center text-lg">
+                            CONTINUE TO LOGIN →
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Side: Access Code Display + Enter Box -->
+                <div class="flex justify-center md:justify-end">
+                    <div class="w-full max-w-md space-y-8">
+                        
+                        <!-- Displayed Access Code -->
+                        <div class="bg-[#111827]/90 backdrop-blur-xl border border-[#00f0ff]/30 rounded-3xl p-10 neon-border relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-8">
+                                <div class="flex items-center gap-x-2">
+                                    <div class="text-[#00f0ff] text-2xl">🔑</div>
+                                    <h2 class="uppercase text-xl font-semibold tracking-widest">Your Access Code</h2>
+                                </div>
+                                <div onclick="generateNewCode()" class="text-xs font-mono flex items-center gap-x-1 cursor-pointer hover:text-[#ff00cc]">
+                                    <span>REFRESH</span>
+                                    <span class="text-lg leading-none">⟳</span>
+                                </div>
+                            </div>
+                            
+                            <div id="access-code-container" class="flex justify-between items-center bg-black/60 rounded-2xl p-6 border border-white/10">
+                                <div id="digit-1" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                                <div id="digit-2" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                                <div id="digit-3" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                                <div class="text-[#ff00cc] text-5xl font-light mx-2">—</div>
+                                <div id="digit-4" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                                <div id="digit-5" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                                <div id="digit-6" class="code-digit text-7xl md:text-8xl font-mono font-bold text-[#00f0ff] w-14 text-center">0</div>
+                            </div>
+                            
+                            <div class="mt-6 text-center text-white/60 text-sm font-mono flex items-center justify-center gap-x-2">
+                                <span>CHANGES EVERY REFRESH • VALID FOR THIS SESSION</span>
+                                <span class="inline-block w-2 h-2 bg-[#ff00cc] rounded-full animate-pulse"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Enter Access Code Box -->
+                        <div class="content-card p-8 rounded-3xl border border-[#ff00cc]/30 neon-border">
+                            <div class="flex items-center gap-x-2 mb-6">
+                                <div class="text-[#ff00cc] text-2xl">🔐</div>
+                                <h2 class="uppercase text-xl font-semibold tracking-widest text-white">Enter Access Code to Unlock Portal</h2>
+                            </div>
+                            
+                            <p class="text-white/70 text-sm mb-6">Type or paste the 6-digit code above to access Threats, Protect, Quiz &amp; Resources.</p>
+                            
+                            <div id="otp-container" class="flex justify-between gap-3 mb-8">
+                                <input id="otp-1" maxlength="1" oninput="moveToNext(this, 2)" class="otp-input text-center font-bold text-4xl" type="text">
+                                <input id="otp-2" maxlength="1" oninput="moveToNext(this, 3)" class="otp-input text-center font-bold text-4xl" type="text">
+                                <input id="otp-3" maxlength="1" oninput="moveToNext(this, 4)" class="otp-input text-center font-bold text-4xl" type="text">
+                                <input id="otp-4" maxlength="1" oninput="moveToNext(this, 5)" class="otp-input text-center font-bold text-4xl" type="text">
+                                <input id="otp-5" maxlength="1" oninput="moveToNext(this, 6)" class="otp-input text-center font-bold text-4xl" type="text">
+                                <input id="otp-6" maxlength="1" oninput="verifyAccessCode()" class="otp-input text-center font-bold text-4xl" type="text">
+                            </div>
+                            
+                            <button onclick="verifyAccessCode()" 
+                                    class="w-full py-5 bg-gradient-to-r from-[#ff00cc] to-[#00f0ff] text-black font-semibold text-xl rounded-3xl flex items-center justify-center gap-x-3 hover:brightness-110 shadow-[0_0_30px_#ff00cc]">
+                                <span>VERIFY CODE &amp; ENTER PORTAL</span>
+                                <span class="text-3xl">→</span>
+                            </button>
+                            
+                            <div id="verify-error" class="hidden mt-4 text-center text-red-400 text-sm font-medium">
+                                ❌ Invalid code. Try again or refresh for a new one.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="relative z-50 border-t border-white/10 py-6 bg-[#0a0a2a]/80 backdrop-blur-md">
+            <div class="max-w-screen-2xl mx-auto px-8 text-xs font-mono flex flex-col md:flex-row items-center justify-between gap-y-4">
+                <div class="flex items-center gap-x-6">
+                    <span class="px-4 py-1 bg-white/10 rounded-3xl">VIBRANT CYBERTECH THEME</span>
+                    <span class="text-[#ff00cc]">BRIGHT NEON • FUTURE-PROOF</span>
+                </div>
+                <div class="text-white/40">© 2026 TANISHQ • STEM CYBER AWARENESS PROJECT • MADURAI, INDIA</div>
+                <div class="flex gap-x-8 text-[#00f0ff]">
+                    <a href="#" class="hover:underline">GITHUB</a>
+                    <a href="#" class="hover:underline">REPORT A THREAT</a>
+                    <a href="#" class="hover:underline">SHARE PROJECT</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- ====================== AUTH PAGE ====================== -->
+    <div id="auth-page" class="page hidden min-h-screen relative z-10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 py-12">
+            <button onclick="goToHome()" class="mb-8 flex items-center gap-x-2 text-[#00f0ff] hover:text-white text-sm font-medium">
+                ← BACK TO HOME
+            </button>
+            
+            <div class="content-card rounded-3xl p-10 neon-border border-[#00f0ff]/40 max-w-2xl mx-auto">
+                <div class="text-center mb-8">
+                    <div class="inline-flex px-6 py-2 bg-[#00f0ff]/10 text-[#00f0ff] rounded-3xl text-sm font-mono tracking-widest mb-4">
+                        ✅ ACCESS CODE VERIFIED
+                    </div>
+                    <h1 class="title-font text-5xl font-semibold neon-text">Welcome to the Portal</h1>
+                    <p class="text-white/70 mt-2">Sign in or create an account to explore threats, protection, quiz &amp; resources</p>
+                </div>
+                
+                <div class="flex border-b border-white/20 mb-8">
+                    <button onclick="switchTab(0)" id="tab-0" class="flex-1 py-4 text-center font-semibold border-b-4 border-[#00f0ff] text-[#00f0ff]">
+                        SIGN IN
+                    </button>
+                    <button onclick="switchTab(1)" id="tab-1" class="flex-1 py-4 text-center font-semibold text-white/70 hover:text-white">
+                        SIGN UP
+                    </button>
+                </div>
+                
+                <!-- Sign In -->
+                <div id="sign-in-form">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-white/70 text-sm mb-2 font-medium">EMAIL OR USERNAME</label>
+                            <input type="text" id="signin-email" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="tanishq@stemcyber.in" value="tanishq@stemcyber.in">
+                        </div>
+                        <div>
+                            <label class="block text-white/70 text-sm mb-2 font-medium">PASSWORD</label>
+                            <input type="password" id="signin-pass" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="••••••••••" value="cyber2026">
+                        </div>
+                        <button onclick="fakeLogin()" 
+                                class="w-full py-6 bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] text-black font-semibold text-2xl rounded-3xl flex items-center justify-center gap-x-3 shadow-[0_0_40px_#00f0ff]">
+                            SIGN IN SECURELY <span class="text-4xl">🔓</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Sign Up -->
+                <div id="sign-up-form" class="hidden">
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/70 text-sm mb-2 font-medium">FULL NAME</label>
+                                <input type="text" id="signup-name" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="Tanishq" value="Tanishq">
+                            </div>
+                            <div>
+                                <label class="block text-white/70 text-sm mb-2 font-medium">SCHOOL / COLLEGE</label>
+                                <input type="text" id="signup-school" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="Your Institution" value="Madurai STEM Academy">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-white/70 text-sm mb-2 font-medium">EMAIL ADDRESS</label>
+                            <input type="email" id="signup-email" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="you@stemcyber.in" value="tanishq@stemcyber.in">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/70 text-sm mb-2 font-medium">PASSWORD</label>
+                                <input type="password" id="signup-pass" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="Create strong password" value="cyber2026">
+                            </div>
+                            <div>
+                                <label class="block text-white/70 text-sm mb-2 font-medium">CONFIRM PASSWORD</label>
+                                <input type="password" id="signup-confirm" class="w-full bg-black/50 border border-white/30 focus:border-[#00f0ff] rounded-2xl px-6 py-5 text-lg outline-none" placeholder="Repeat password" value="cyber2026">
+                            </div>
+                        </div>
+                        <button onclick="fakeLogin()" 
+                                class="w-full py-6 bg-gradient-to-r from-[#ff00cc] to-[#00f0ff] text-black font-semibold text-2xl rounded-3xl flex items-center justify-center gap-x-3 shadow-[0_0_40px_#ff00cc]">
+                            CREATE ACCOUNT &amp; START LEARNING <span class="text-4xl">🚀</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====================== THREATS PAGE ====================== -->
+    <div id="threats-page" class="page hidden min-h-screen relative z-10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 py-12">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h1 class="title-font text-6xl font-semibold neon-text">CYBER THREATS</h1>
+                    <p class="text-[#ff00cc] text-2xl mt-2">Know the enemy. Stay ahead.</p>
+                </div>
+                <button onclick="goToHome()" class="px-8 py-4 border-2 border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black font-semibold rounded-3xl flex items-center gap-x-2">
+                    ← BACK TO HOME
+                </button>
+            </div>
+            
+            <p class="max-w-2xl text-xl text-white/80 mb-12">
+                In the digital world, threats are evolving every day. Here are the most common cyber threats every student should know — including malicious mails, spam calls, suspicious links &amp; OTP scams.
+                <strong>Click on any card to learn how to protect yourself + watch real educational videos.</strong>
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Original 6 Threats -->
+                <div onclick="showDetail(1, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">📧</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">Phishing Attacks</h3>
+                    <p class="text-white/80 mb-6">Fake emails or messages that trick you into giving away passwords or clicking malicious links.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Most Common • 90% of breaches
+                    </div>
+                </div>
+                <div onclick="showDetail(2, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🦠</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">Malware</h3>
+                    <p class="text-white/80 mb-6">Malicious software that can steal data, damage files, or take control of your device.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Viruses, Trojans, Spyware
+                    </div>
+                </div>
+                <div onclick="showDetail(3, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">💰</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">Ransomware</h3>
+                    <p class="text-white/80 mb-6">Locks your files and demands payment to unlock them.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        High Impact • Pay or Lose Data
+                    </div>
+                </div>
+                <div onclick="showDetail(4, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🌐</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">DDoS Attacks</h3>
+                    <p class="text-white/80 mb-6">Floods websites or networks with fake traffic.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Targets Schools &amp; Services
+                    </div>
+                </div>
+                <div onclick="showDetail(5, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🪪</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">Identity Theft</h3>
+                    <p class="text-white/80 mb-6">Stealing personal information to impersonate you.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Aadhaar, Bank, Social Media
+                    </div>
+                </div>
+                <div onclick="showDetail(6, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🕵️</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#00f0ff]">Social Engineering</h3>
+                    <p class="text-white/80 mb-6">Manipulating people into breaking security.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Human is the weakest link
+                    </div>
+                </div>
+                
+                <!-- NEW THREATS: Mails, Spam Calls, Links, OTP -->
+                <div onclick="showDetail(7, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">✉️</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Malicious Emails &amp; Spam Mails</h3>
+                    <p class="text-white/80 mb-6">Unsolicited emails with fake offers, attachments or links designed to steal data or install malware.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Daily Flood • Very Common
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(8, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">📞</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Spam Calls </h3>
+                    <p class="text-white/80 mb-6">Fake voice calls pretending to be from bank, government, or tech support to trick you into sharing details.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Voice Phishing ()
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(9, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔗</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Suspicious / Malicious Links</h3>
+                    <p class="text-white/80 mb-6">Shortened or fake links in emails, WhatsApp, or SMS that lead to phishing sites or malware downloads.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Hidden Danger
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(10, 'threat')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔢</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">OTP Scams</h3>
+                    <p class="text-white/80 mb-6">Fraudsters asking you to share your One-Time Password (OTP) claiming “your account is under attack” or “refund”.</p>
+                    <div class="text-xs uppercase font-mono bg-[#ff00cc]/10 text-[#ff00cc] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Never Share OTP
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====================== PROTECT PAGE ====================== -->
+    <div id="protect-page" class="page hidden min-h-screen relative z-10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 py-12">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h1 class="title-font text-6xl font-semibold neon-text">CYBER PROTECTION</h1>
+                    <p class="text-[#00f0ff] text-2xl mt-2">Defend yourself. Secure your digital life.</p>
+                </div>
+                <button onclick="goToHome()" class="px-8 py-4 border-2 border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black font-semibold rounded-3xl flex items-center gap-x-2">
+                    ← BACK TO HOME
+                </button>
+            </div>
+            
+            <p class="max-w-2xl text-xl text-white/80 mb-12">
+                Protection is your best weapon. Below are powerful habits — including new tips against malicious mails, spam calls, suspicious links &amp; OTP scams.
+                Click any card to discover practical steps you can start using today.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Original 6 Protect Cards -->
+                <div onclick="showDetail(1, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔑</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Strong Passwords</h3>
+                    <p class="text-white/80 mb-6">Use long, unique passwords with letters, numbers, and symbols. Never reuse the same password.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Password Manager Recommended
+                    </div>
+                </div>
+                <div onclick="showDetail(2, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">📱</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Two-Factor Authentication</h3>
+                    <p class="text-white/80 mb-6">Add a second layer of security. Even if someone gets your password, they still need your phone.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        2FA / MFA Everywhere
+                    </div>
+                </div>
+                <div onclick="showDetail(3, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔄</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Keep Everything Updated</h3>
+                    <p class="text-white/80 mb-6">Always install the latest updates for your phone, laptop, apps, and browser.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Auto-update ON
+                    </div>
+                </div>
+                <div onclick="showDetail(4, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🛡️</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Antivirus &amp; Firewall</h3>
+                    <p class="text-white/80 mb-6">Install trusted antivirus software and keep the built-in firewall turned on at all times.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Real-time Protection
+                    </div>
+                </div>
+                <div onclick="showDetail(5, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🌐</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Safe Public Wi-Fi</h3>
+                    <p class="text-white/80 mb-6">Never do banking or enter passwords on public Wi-Fi. Use a VPN if you must connect.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Avoid Sensitive Work
+                    </div>
+                </div>
+                <div onclick="showDetail(6, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">💾</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Backup Your Data</h3>
+                    <p class="text-white/80 mb-6">Regularly backup important files to the cloud or an external drive.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        3-2-1 Backup Rule
+                    </div>
+                </div>
+                
+                <!-- NEW PREVENTION IDEAS -->
+                <div onclick="showDetail(7, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">✉️</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Verify Emails &amp; Never Open Spam</h3>
+                    <p class="text-white/80 mb-6">Check sender address carefully. Delete suspicious mails immediately. Never open attachments from unknown sources.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Hover before clicking
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(8, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">📵</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Block Spam Calls &amp; </h3>
+                    <p class="text-white/80 mb-6">Use Truecaller or call-blocker apps. Never share details on unknown calls. Hang up and call official number yourself.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Never trust urgent calls
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(9, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔍</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Never Click Suspicious Links</h3>
+                    <p class="text-white/80 mb-6">Hover over links to see real URL. Use VirusTotal or link scanners. Type the website address manually instead of clicking.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        Short links = danger
+                    </div>
+                </div>
+                
+                <div onclick="showDetail(10, 'protect')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer">
+                    <div class="text-5xl mb-6">🔢</div>
+                    <h3 class="text-3xl font-semibold mb-3 text-[#ff00cc]">Never Share Your OTP</h3>
+                    <p class="text-white/80 mb-6">Banks &amp; companies never ask for OTP over phone, email or WhatsApp. If someone asks — it’s a scam. Hang up immediately.</p>
+                    <div class="text-xs uppercase font-mono bg-[#00f0ff]/10 text-[#00f0ff] px-4 py-2 rounded-2xl inline-flex items-center">
+                        OTP = One Time Password ONLY for you
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====================== QUIZ PAGE ====================== -->
+    <div id="quiz-page" class="page hidden min-h-screen relative z-10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 py-12">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h1 class="title-font text-6xl font-semibold neon-text">CYBER QUIZ</h1>
+                    <p class="text-[#ff00cc] text-2xl mt-2">Test your knowledge • Become a Cyber Defender</p>
+                </div>
+                <div class="flex items-center gap-x-4">
+                    <button onclick="restartQuiz()" 
+                            class="px-6 py-3 border border-[#ff00cc] text-[#ff00cc] hover:bg-[#ff00cc] hover:text-black font-medium rounded-3xl text-sm flex items-center">
+                        🔄 RESTART QUIZ
+                    </button>
+                    <button onclick="goToHome()" class="px-8 py-4 border-2 border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black font-semibold rounded-3xl flex items-center gap-x-2">
+                        ← BACK TO HOME
+                    </button>
+                </div>
+            </div>
+            
+            <div id="quiz-container" class="content-card rounded-3xl p-10 neon-border max-w-4xl mx-auto">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="text-sm font-mono text-white/70">
+                        QUESTION <span id="current-question-num" class="text-[#00f0ff] text-2xl font-semibold">1</span> / 6
+                    </div>
+                    <div class="h-2.5 flex-1 mx-6 bg-white/10 rounded-3xl overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] w-1/6 rounded-3xl"></div>
+                    </div>
+                    <div id="score-live" class="text-sm font-mono text-white/70">SCORE: <span class="text-[#00f0ff]">0</span></div>
+                </div>
+                
+                <div id="question-text" class="text-3xl font-semibold leading-tight mb-10 text-white"></div>
+                
+                <div id="options-container" class="grid grid-cols-1 gap-4"></div>
+                
+                <div class="flex justify-between mt-12">
+                    <button onclick="prevQuestion()" 
+                            id="btn-prev"
+                            class="px-8 py-4 border-2 border-white/30 text-white/70 hover:border-white font-medium rounded-3xl hidden">
+                        ← PREVIOUS
+                    </button>
+                    
+                    <button onclick="nextQuestion()" 
+                            id="btn-next"
+                            class="px-10 py-4 bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] text-black font-semibold rounded-3xl flex items-center gap-x-3 ml-auto">
+                        NEXT QUESTION <span class="text-2xl">→</span>
+                    </button>
+                </div>
+                
+                <div id="results-screen" class="hidden text-center py-12">
+                    <div class="text-8xl mb-6" id="result-emoji">🏆</div>
+                    <h2 class="text-5xl font-semibold mb-2 neon-text" id="result-title">Quiz Complete!</h2>
+                    <p id="result-subtitle" class="text-2xl text-white/80 mb-8"></p>
+                    
+                    <div class="inline-flex items-center justify-center bg-black/60 rounded-3xl px-16 py-8 mb-10 border border-[#00f0ff]/30">
+                        <div class="text-center">
+                            <div class="text-7xl font-mono font-bold text-[#00f0ff]" id="final-score">0</div>
+                            <div class="text-sm font-mono tracking-widest text-white/60">YOUR SCORE</div>
+                            <div class="text-2xl font-semibold" id="final-percentage">0%</div>
+                        </div>
+                    </div>
+                    
+                    <div id="result-message" class="text-xl max-w-md mx-auto"></div>
+                    
+                    <button onclick="restartQuiz()" 
+                            class="mt-12 px-12 py-6 bg-gradient-to-r from-[#ff00cc] to-[#00f0ff] text-black text-2xl font-semibold rounded-3xl flex items-center justify-center gap-x-4 mx-auto">
+                        RETAKE QUIZ <span class="text-4xl">🔄</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center text-white/60 text-sm font-mono">
+                Access code verified • STEM Cyber Awareness Quiz • 2026
+            </div>
+        </div>
+    </div>
+    
+    <!-- ====================== RESOURCES PAGE (NEWLY ADDED) ====================== -->
+    <div id="resources-page" class="page hidden min-h-screen relative z-10 pt-16">
+        <div class="max-w-screen-2xl mx-auto px-8 py-12">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h1 class="title-font text-6xl font-semibold neon-text">CYBER RESOURCES</h1>
+                    <p class="text-[#00f0ff] text-2xl mt-2">Your complete safety toolkit • India-focused</p>
+                </div>
+                <button onclick="goToHome()" class="px-8 py-4 border-2 border-[#00f0ff] text-[#00f0ff] hover:bg-[#00f0ff] hover:text-black font-semibold rounded-3xl flex items-center gap-x-2">
+                    ← BACK TO HOME
+                </button>
+            </div>
+            
+            <p class="max-w-2xl text-xl text-white/80 mb-12">
+                Official government portals, free tools, helplines, and trusted scanners. 
+                <strong>Click any card to open the official website in a new tab.</strong>
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8" id="resources-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-[#00f0ff] text-sm font-mono">💡 Bookmark this page • Share with friends &amp; family • Stay safe online</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detail Modal -->
+    <div onclick="if(event.target.id === 'detail-modal')hideDetail()" id="detail-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="content-card max-w-2xl w-full mx-4 rounded-3xl p-10 neon-border max-h-[90vh] overflow-auto">
+            <div id="modal-content"></div>
+            <button onclick="hideDetail()" 
+                    class="mt-8 w-full py-5 border-2 border-[#ff00cc] text-[#ff00cc] font-semibold rounded-3xl text-lg">CLOSE &amp; CONTINUE LEARNING</button>
+        </div>
+    </div>
+    
+    <script>
+        /**
+         * Cyber Awareness STEM Project – FULL VERSION WITH RESOURCES PAGE
+         * ✅ Resources page added with VirusTotal + official Indian cyber security links
+         * ✅ All previous features preserved (videos in threats, OTP system, quiz, neon design)
+         */
+        
+        let currentCode = ''
+        
+        function initializeTailwind() {
+            return { config() { return { theme: { extend: { colors: { 'cyber-cyan': '#00f0ff', 'cyber-pink': '#ff00cc' } } } } } }
+        }
+        
+        function createCyberCanvas() {
+            const canvas = document.getElementById('cyber-canvas')
+            const ctx = canvas.getContext('2d')
+            let width, height, particles = []
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width
+                    this.y = Math.random() * height
+                    this.size = Math.random() * 3.5 + 0.8
+                    this.speedX = (Math.random() - 0.5) * 1.2
+                    this.speedY = (Math.random() - 0.5) * 1.2
+                    this.color = Math.random() > 0.5 ? '#00f0ff' : '#ff00cc'
+                }
+            }
+            
+            function resizeCanvas() {
+                width = window.innerWidth
+                height = window.innerHeight
+                canvas.width = width
+                canvas.height = height
+            }
+            
+            function initParticles(count = 130) {
+                particles = []
+                for (let i = 0; i < count; i++) particles.push(new Particle())
+            }
+            
+            function draw() {
+                ctx.clearRect(0, 0, width, height)
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x
+                        const dy = particles[i].y - particles[j].y
+                        const distance = Math.sqrt(dx * dx + dy * dy)
+                        if (distance < 160) {
+                            const opacity = (160 - distance) / 160
+                            ctx.strokeStyle = particles[i].color === '#ff00cc' 
+                                ? `rgba(255, 0, 204, ${opacity * 0.25})` 
+                                : `rgba(0, 240, 255, ${opacity * 0.3})`
+                            ctx.lineWidth = 1.2
+                            ctx.beginPath()
+                            ctx.moveTo(particles[i].x, particles[i].y)
+                            ctx.lineTo(particles[j].x, particles[j].y)
+                            ctx.stroke()
+                        }
+                    }
+                }
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i]
+                    ctx.fillStyle = p.color
+                    ctx.shadowBlur = 15
+                    ctx.shadowColor = p.color
+                    ctx.beginPath()
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
+                    ctx.fill()
+                    p.x += p.speedX
+                    p.y += p.speedY
+                    if (p.x < 0 || p.x > width) p.speedX *= -1
+                    if (p.y < 0 || p.y > height) p.speedY *= -1
+                }
+            }
+            
+            function animate() {
+                draw()
+                requestAnimationFrame(animate)
+            }
+            
+            function start() {
+                resizeCanvas()
+                initParticles()
+                animate()
+                window.addEventListener('resize', () => { resizeCanvas(); initParticles(130) })
+            }
+            return { start }
+        }
+        
+        function generateNewCode() {
+            const randomNum = Math.floor(100000 + Math.random() * 900000)
+            currentCode = randomNum.toString()
+            
+            const digits = currentCode.split('')
+            for (let i = 1; i <= 6; i++) {
+                const digitEl = document.getElementById(`digit-${i}`)
+                if (digitEl) {
+                    digitEl.style.opacity = '0'
+                    setTimeout(() => {
+                        digitEl.textContent = digits[i - 1]
+                        digitEl.style.opacity = '1'
+                    }, i * 25)
+                }
+            }
+            document.getElementById('nav-code-display').textContent = currentCode
+            showToast('🔑 New access code generated!')
+        }
+        
+        function showToast(message) {
+            const toast = document.createElement('div')
+            toast.style.cssText = `position:fixed; bottom:30px; right:30px; z-index:9999; background:#111827; color:#00f0ff; padding:14px 24px; border-radius:9999px; border:2px solid #00f0ff; box-shadow:0 0 25px #00f0ff; font-family:monospace; display:flex; align-items:center; gap:10px;`
+            toast.innerHTML = `<span class="text-xl">🔑</span> ${message}`
+            document.body.appendChild(toast)
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 400) }, 2200)
+        }
+        
+        window.moveToNext = function(current, nextIndex) {
+            if (current.value.length === 1) {
+                const next = document.getElementById(`otp-${nextIndex}`)
+                if (next) next.focus()
+            }
+        }
+        
+        window.verifyAccessCode = function() {
+            const errorEl = document.getElementById('verify-error')
+            errorEl.classList.add('hidden')
+            
+            let entered = ''
+            for (let i = 1; i <= 6; i++) {
+                const input = document.getElementById(`otp-${i}`)
+                if (input) entered += input.value || ''
+            }
+            
+            if (entered === currentCode) {
+                document.getElementById('home-page').classList.add('hidden')
+                document.getElementById('auth-page').classList.remove('hidden')
+                showToast('✅ Access granted! Welcome to the Cyber Portal')
+                for (let i = 1; i <= 6; i++) {
+                    const input = document.getElementById(`otp-${i}`)
+                    if (input) input.value = ''
+                }
+            } else {
+                errorEl.classList.remove('hidden')
+                const container = document.getElementById('otp-container')
+                container.style.transform = 'translateX(10px)'
+                setTimeout(() => container.style.transform = 'translateX(-10px)', 80)
+                setTimeout(() => container.style.transform = '', 240)
+            }
+        }
+        
+        window.switchTab = function(tabIndex) {
+            const signIn = document.getElementById('sign-in-form')
+            const signUp = document.getElementById('sign-up-form')
+            const tab0 = document.getElementById('tab-0')
+            const tab1 = document.getElementById('tab-1')
+            
+            if (tabIndex === 0) {
+                signIn.classList.remove('hidden')
+                signUp.classList.add('hidden')
+                tab0.classList.add('border-b-4', 'border-[#00f0ff]', 'text-[#00f0ff]')
+                tab1.classList.remove('border-b-4', 'border-[#00f0ff]', 'text-[#00f0ff]')
+            } else {
+                signIn.classList.add('hidden')
+                signUp.classList.remove('hidden')
+                tab1.classList.add('border-b-4', 'border-[#00f0ff]', 'text-[#00f0ff]')
+                tab0.classList.remove('border-b-4', 'border-[#00f0ff]', 'text-[#00f0ff]')
+            }
+        }
+        
+        window.fakeLogin = function() {
+            hideAllPages()
+            document.getElementById('threats-page').classList.remove('hidden')
+            showToast('🎉 Welcome to the full STEM Cyber Portal!')
+        }
+        
+        function hideAllPages() {
+            document.getElementById('home-page').classList.add('hidden')
+            document.getElementById('auth-page').classList.add('hidden')
+            document.getElementById('threats-page').classList.add('hidden')
+            document.getElementById('protect-page').classList.add('hidden')
+            document.getElementById('quiz-page').classList.add('hidden')
+            document.getElementById('resources-page').classList.add('hidden')
+        }
+        
+        window.goToHome = function() {
+            hideAllPages()
+            document.getElementById('home-page').classList.remove('hidden')
+        }
+        
+        window.goToAuth = function() {
+            hideAllPages()
+            document.getElementById('auth-page').classList.remove('hidden')
+        }
+        
+        window.goToThreats = function() {
+            hideAllPages()
+            document.getElementById('threats-page').classList.remove('hidden')
+        }
+        
+        window.goToProtect = function() {
+            hideAllPages()
+            document.getElementById('protect-page').classList.remove('hidden')
+        }
+        
+        window.goToQuiz = function() {
+            hideAllPages()
+            document.getElementById('quiz-page').classList.remove('hidden')
+            startQuiz()
+        }
+        
+        // NEW: Resources navigation
+        window.goToResources = function() {
+            hideAllPages()
+            document.getElementById('resources-page').classList.remove('hidden')
+            renderResources()
+        }
+        
+        // ====================== RESOURCES GRID (WITH VIRUSTOTAL) ======================
+        function renderResources() {
+            const resourcesList = [
+                { id: 1, title: "Cyber Crime Reporting Portal", emoji: "🚨", color: "#ff00cc", desc: "Official Govt. of India portal to file complaints & track cases", link: "https://cybercrime.gov.in" },
+                { id: 2, title: "CERT-In", emoji: "🛡️", color: "#00f0ff", desc: "National agency for cyber security advisories & incident response", link: "https://www.cert-in.org.in" },
+                { id: 3, title: "Helpline 1930", emoji: "📞", color: "#ff00cc", desc: "24×7 toll-free number for cyber crime assistance across India", link: "tel:1930" },
+                { id: 4, title: "Cyber Swachhta Kendra", emoji: "🧹", color: "#00f0ff", desc: "Free malware scanning & removal tool by Government of India", link: "https://www.cyberswachhtakendra.gov.in" },
+                { id: 5, title: "Bitwarden", emoji: "🔑", color: "#ff00cc", desc: "Free open-source password manager trusted worldwide", link: "https://bitwarden.com" },
+                { id: 6, title: "VirusTotal", emoji: "🔬", color: "#00f0ff", desc: "Scan files, URLs, IPs & domains with 70+ antivirus engines", link: "https://www.virustotal.com/gui/home/upload" }
+            ]
+            
+            const grid = document.getElementById('resources-grid')
+            grid.innerHTML = resourcesList.map(r => `
+                <div onclick="showDetail(${r.id}, 'resource')" class="card content-card p-8 rounded-3xl border border-white/10 neon-border cursor-pointer flex flex-col">
+                    <div class="text-6xl mb-6">${r.emoji}</div>
+                    <h3 class="text-3xl font-semibold mb-3" style="color: ${r.color}">${r.title}</h3>
+                    <p class="flex-1 text-white/80">${r.desc}</p>
+                    <div class="mt-6 text-xs uppercase font-mono bg-white/10 px-4 py-2 rounded-2xl inline-flex items-center w-fit">
+                        OFFICIAL TOOL • CLICK TO OPEN
+                    </div>
+                </div>
+            `).join('')
+        }
+        
+        // ====================== QUIZ DATA ======================
+        let quizData = [
+            { q: "What is the most common cyber attack that tricks you into giving away your password?", options: ["Phishing", "DDoS Attack", "Ransomware", "Malware"], correct: 0 },
+            { q: "Which of these is the BEST practice for creating a strong password?", options: ["Use your name and birthdate", "Use the same password everywhere", "Use a long unique password with numbers & symbols", "Use only 6 digits"], correct: 2 },
+            { q: "What does 2FA stand for?", options: ["Two Factor Authentication", "Two Fast Access", "Two File Archive", "Two Firewall Access"], correct: 0 },
+            { q: "What should you do if you receive a suspicious email asking for your bank details?", options: ["Click the link and enter details", "Reply with your details", "Delete it and never click any link", "Forward it to friends"], correct: 2 },
+            { q: "Ransomware does what to your files?", options: ["Deletes them permanently", "Encrypts them and demands money", "Speeds up your computer", "Makes them public"], correct: 1 },
+            { q: "Which habit protects you the most on public Wi-Fi?", options: ["Use a VPN", "Turn off your phone", "Share your password", "Download free apps"], correct: 0 }
+        ]
+        
+        let currentQuestionIndex = 0
+        let userAnswers = []
+        let score = 0
+        
+        function startQuiz() {
+            currentQuestionIndex = 0
+            userAnswers = new Array(quizData.length).fill(null)
+            score = 0
+            document.getElementById('results-screen').classList.add('hidden')
+            showQuestion()
+        }
+        
+        function showQuestion() {
+            const q = quizData[currentQuestionIndex]
+            document.getElementById('current-question-num').textContent = currentQuestionIndex + 1
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100
+            document.getElementById('progress-bar').style.width = `${progress}%`
+            document.getElementById('score-live').innerHTML = `SCORE: <span class="text-[#00f0ff]">${score}</span>`
+            
+            document.getElementById('question-text').innerHTML = `<span class="text-[#ff00cc]">Q${currentQuestionIndex + 1}.</span> ${q.q}`
+            
+            const container = document.getElementById('options-container')
+            container.innerHTML = ''
+            
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div')
+                div.className = `quiz-option flex items-center gap-4 p-6 rounded-3xl border-2 border-white/20 text-xl cursor-pointer`
+                if (userAnswers[currentQuestionIndex] === index) div.classList.add('selected')
+                
+                div.innerHTML = `
+                    <div class="w-8 h-8 rounded-2xl border-2 flex items-center justify-center text-lg font-bold border-white/40 ${userAnswers[currentQuestionIndex] === index ? 'bg-[#00f0ff] text-black border-[#00f0ff]' : ''}">
+                        ${String.fromCharCode(65 + index)}
+                    </div>
+                    <div class="flex-1">${option}</div>
+                `
+                div.onclick = () => {
+                    userAnswers[currentQuestionIndex] = index
+                    container.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'))
+                    div.classList.add('selected')
+                }
+                container.appendChild(div)
+            })
+            
+            document.getElementById('btn-prev').classList.toggle('hidden', currentQuestionIndex === 0)
+            const nextBtn = document.getElementById('btn-next')
+            nextBtn.innerHTML = currentQuestionIndex === quizData.length - 1 
+                ? `FINISH QUIZ <span class="text-2xl">🏆</span>` 
+                : `NEXT QUESTION <span class="text-2xl">→</span>`
+        }
+        
+        window.nextQuestion = function() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++
+                showQuestion()
+            } else {
+                finishQuiz()
+            }
+        }
+        
+        window.prevQuestion = function() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--
+                showQuestion()
+            }
+        }
+        
+        function finishQuiz() {
+            score = 0
+            quizData.forEach((q, i) => {
+                if (userAnswers[i] === q.correct) score++
+            })
+            
+            document.getElementById('quiz-container').querySelectorAll('div:not(#results-screen)').forEach(el => el.classList.add('hidden'))
+            const results = document.getElementById('results-screen')
+            results.classList.remove('hidden')
+            
+            const percentage = Math.round((score / quizData.length) * 100)
+            
+            document.getElementById('final-score').textContent = `${score}/${quizData.length}`
+            document.getElementById('final-percentage').textContent = `${percentage}%`
+            
+            let emoji = '🔥', title = 'Cyber Elite!', subtitle = 'You are a true Cyber Defender!', message = 'Amazing! You know your cyber security basics very well.'
+            
+            if (percentage >= 80) { emoji = '🏆'; title = 'CYBER CHAMPION'; }
+            else if (percentage >= 60) { emoji = '🛡️'; title = 'CYBER DEFENDER'; subtitle = 'Good job! Keep learning!'; }
+            else if (percentage >= 40) { emoji = '📚'; title = 'CYBER LEARNER'; subtitle = 'You are on the right path!'; message = 'Nice try! Review the Threats & Protect pages to improve.'; }
+            else { emoji = '⚠️'; title = 'KEEP LEARNING'; subtitle = 'Every expert was once a beginner!'; message = 'Review the Threats and Protect sections. You will get better!'; }
+            
+            document.getElementById('result-emoji').textContent = emoji
+            document.getElementById('result-title').innerHTML = title
+            document.getElementById('result-subtitle').textContent = subtitle
+            document.getElementById('result-message').innerHTML = message
+        }
+        
+        window.restartQuiz = function() {
+            startQuiz()
+        }
+        
+        // ====================== DETAIL DATA (with VirusTotal in resources) ======================
+        const detailData = {
+            threat: {
+                1: { title: "Phishing Attacks", emoji: "📧", color: "#ff00cc", desc: "Fake emails or messages that trick you into giving away passwords or clicking malicious links.", tip: "✅ Never click links in unexpected emails. Hover over links first. Check the sender address carefully.", video: "cy intro.mp4" },
+                2: { title: "Malware", emoji: "🦠", color: "#00f0ff", desc: "Malicious software that can steal data, damage files, or take control of your device.", tip: "✅ Use trusted antivirus. Avoid cracked apps and suspicious downloads. Keep your OS updated." },
+                3: { title: "Ransomware", emoji: "💰", color: "#ff00cc", desc: "Locks your files and demands payment to unlock them.", tip: "✅ Always backup your data. Never pay the ransom. Use cloud backup with versioning." },
+                4: { title: "DDoS Attacks", emoji: "🌐", color: "#00f0ff", desc: "Floods websites or networks with fake traffic so real users can’t access it.", tip: "✅ Schools use strong firewalls and DDoS protection services." },
+                5: { title: "Identity Theft", emoji: "🪪", color: "#ff00cc", desc: "Stealing personal information to impersonate you and commit fraud.", tip: "✅ Enable 2FA everywhere. Never share OTPs or personal details." },
+                6: { title: "Social Engineering", emoji: "🕵️", color: "#00f0ff", desc: "Manipulating people into breaking security procedures.", tip: "✅ If it feels urgent or too good to be true, verify first!" },
+                7: { title: "Malicious Emails & Spam Mails", emoji: "✉️", color: "#ff00cc", desc: "Unsolicited emails with fake offers, attachments or links designed to steal data or install malware.", tip: "✅ Check sender email. Delete unknown mails. Never open attachments from strangers.", video: "WhatsApp Video 2026-04-06 at 7.44.42 PM.mp4" },
+                8: { title: "Spam Calls & ", emoji: "📞", color: "#00f0ff", desc: "Fake voice calls pretending to be from bank, government, or tech support to trick you into sharing details.", tip: "✅ Hang up immediately. Never share details on unknown calls. Call official number yourself.", video: "WhatsApp Video 2026-04-06 at 7.44.43 PM.mp4" },
+                9: { title: "Suspicious / Malicious Links", emoji: "🔗", color: "#ff00cc", desc: "Shortened or fake links in emails, WhatsApp, or SMS that lead to phishing sites or malware downloads.", tip: "✅ Hover to see real URL. Never click short links. Type website address manually." },
+                10: { title: "OTP Scams", emoji: "🔢", color: "#00f0ff", desc: "Fraudsters asking you to share your One-Time Password (OTP) claiming “your account is under attack”.", tip: "✅ Banks NEVER ask for OTP over phone/email. If asked — it’s a scam. Hang up immediately.", video: "WhatsApp Video 2026-04-06 at 7.46.21 PM.mp4" }
+            },
+            protect: {
+                1: { title: "Strong Passwords", emoji: "🔑", color: "#ff00cc", desc: "Use long, unique passwords with letters, numbers, and symbols. Never reuse the same password across sites.", tip: "✅ Use a password manager like Bitwarden or LastPass. Make passwords at least 16 characters long." },
+                2: { title: "Two-Factor Authentication", emoji: "📱", color: "#00f0ff", desc: "Add a second layer of security. Even if someone gets your password, they still need your phone or authenticator app.", tip: "✅ Turn on 2FA for Gmail, Instagram, banking apps, and school accounts. Use an authenticator app instead of SMS." },
+                3: { title: "Keep Everything Updated", emoji: "🔄", color: "#ff00cc", desc: "Always install the latest updates for your phone, laptop, apps, and browser.", tip: "✅ Enable automatic updates. Updates patch security vulnerabilities hackers exploit." },
+                4: { title: "Antivirus & Firewall", emoji: "🛡️", color: "#00f0ff", desc: "Install trusted antivirus software and keep the built-in firewall turned on at all times.", tip: "✅ Windows Defender + Malwarebytes or any reputed antivirus. Never disable your firewall." },
+                5: { title: "Safe Public Wi-Fi", emoji: "🌐", color: "#ff00cc", desc: "Never do banking or enter passwords on public Wi-Fi. Use a VPN if you must connect.", tip: "✅ Use a free VPN like ProtonVPN when on college or café Wi-Fi." },
+                6: { title: "Backup Your Data", emoji: "💾", color: "#00f0ff", desc: "Regularly backup important files to the cloud or an external drive.", tip: "✅ Follow the 3-2-1 rule: 3 copies, 2 different media, 1 offsite (cloud)." },
+                7: { title: "Verify Emails & Never Open Spam", emoji: "✉️", color: "#ff00cc", desc: "Check sender address carefully. Delete suspicious mails immediately. Never open attachments from unknown sources.", tip: "✅ Hover over links before clicking. Use email filters. Report spam to your provider." },
+                8: { title: "Block Spam Calls & ", emoji: "📵", color: "#00f0ff", desc: "Use Truecaller or call-blocker apps. Never share details on unknown calls. Hang up and call official number yourself.", tip: "✅ Enable Do Not Disturb for unknown numbers. Never press any button during suspicious calls." },
+                9: { title: "Never Click Suspicious Links", emoji: "🔍", color: "#ff00cc", desc: "Hover over links to see real URL. Use VirusTotal or link scanners. Type the website address manually instead of clicking.", tip: "✅ Install browser extensions like uBlock Origin or link checkers." },
+                10: { title: "Never Share Your OTP", emoji: "🔢", color: "#00f0ff", desc: "Banks & companies never ask for OTP over phone, email or WhatsApp. If someone asks — it’s a scam.", tip: "✅ Enable “Do Not Disturb” mode during banking. Always verify with official app or website." }
+            },
+            resource: {
+                1: { title: "Cyber Crime Reporting Portal", emoji: "🚨", color: "#ff00cc", desc: "Official Government of India portal to report cyber crimes. You can file FIR online and track status in real time.", link: "https://cybercrime.gov.in" },
+                2: { title: "CERT-In", emoji: "🛡️", color: "#00f0ff", desc: "Indian Computer Emergency Response Team – provides guidelines, advisories and handles major cyber incidents.", link: "https://www.cert-in.org.in" },
+                3: { title: "Helpline 1930", emoji: "📞", color: "#ff00cc", desc: "24×7 toll-free number for immediate cyber crime assistance across India.", link: "tel:1930" },
+                4: { title: "Cyber Swachhta Kendra", emoji: "🧹", color: "#00f0ff", desc: "Free government tool to scan and remove malware from your devices.", link: "https://www.cyberswachhtakendra.gov.in" },
+                5: { title: "Bitwarden", emoji: "🔑", color: "#ff00cc", desc: "Open-source password manager trusted by millions. Store all passwords securely in one place.", link: "https://bitwarden.com" },
+                6: { title: "VirusTotal", emoji: "🔬", color: "#00f0ff", desc: "Free online scanner trusted by millions. Upload any file, URL, IP address or domain and get instant results from 70+ antivirus engines. Perfect for checking suspicious downloads or links.", link: "https://www.virustotal.com/gui/home/upload" }
+            }
+        }
+        
+        window.showDetail = function(id, type) {
+            const data = detailData[type][id]
+            const modal = document.getElementById('detail-modal')
+            const content = document.getElementById('modal-content')
+            
+            let videoHTML = ''
+            if (data.video) {
+                videoHTML = `
+                <div class="mt-8 border-t border-white/20 pt-6">
+                    <h4 class="text-[#00f0ff] uppercase text-sm font-mono mb-3 flex items-center gap-x-2">
+                        📹 Educational Video: How the Scam Works
+                    </h4>
+                    <video controls class="w-full rounded-3xl shadow-[0_0_30px_#ff00cc]">
+                        <source src="${data.video}" type="video/mp4">
+                        Your browser does not support the video tag. Please place the video file in the same folder as this HTML.
+                    </video>
+                    <p class="text-xs text-white/60 mt-3 text-center font-mono">Real-life animation showing exactly how this threat happens</p>
+                </div>`
+            }
+            
+            let actionHTML = ''
+            if (data.link) {
+                actionHTML = `
+                <div onclick="window.open('${data.link}', '_blank')" class="mt-6 cursor-pointer flex items-center justify-center gap-3 bg-gradient-to-r from-[#00f0ff] to-[#ff00cc] text-black font-semibold py-4 rounded-3xl text-lg">
+                    🌐 VISIT OFFICIAL SITE NOW 
+                    <span class="text-2xl">→</span>
+                </div>`
+            }
+            
+            content.innerHTML = `
+                <div class="flex items-center gap-4 mb-6">
+                    <span class="text-7xl">${data.emoji}</span>
+                    <h2 class="text-5xl font-semibold neon-text" style="color: ${data.color}">${data.title}</h2>
+                </div>
+                <p class="text-xl leading-relaxed text-white/90 mb-8">${data.desc}</p>
+                <div class="bg-black/40 rounded-2xl p-6 border border-white/20">
+                    <p class="uppercase text-xs font-mono tracking-widest mb-2 text-[#00f0ff]">🛡️ PRACTICAL TIP</p>
+                    <p class="text-lg">${data.tip}</p>
+                </div>
+                ${videoHTML}
+                ${actionHTML}
+                <p class="text-center text-xs font-mono text-white/50 mt-8">Access code verified • Real-world cyber protection for students • 2026</p>
+            `
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+        
+        window.hideDetail = function() {
+            const modal = document.getElementById('detail-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        window.onload = function () {
+            initializeTailwind().config()
+            const cyberBackground = createCyberCanvas()
+            cyberBackground.start()
+            
+            generateNewCode()
+            
+            console.log('%c✅ Cyber Awareness STEM Project – FULLY LOADED WITH RESOURCES PAGE + VIRUSTOTAL!', 'color:#00f0ff; font-size:18px; font-family:Space Grotesk')
+            console.log('📚 Resources page added with official Indian cyber tools including VirusTotal')
+        }
+    </script>
+</body>
+</html>
